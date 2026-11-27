@@ -142,6 +142,7 @@ section{padding:76px 0}
 .invite .hd{text-align:center;margin-bottom:16px}
 .invite .hd span{font-family:var(--script);font-size:2.4rem;line-height:1;color:var(--red)}
 .invite dl{position:relative;margin:0;display:grid;grid-template-columns:6.5em 1fr}
+.invite dd{white-space:pre-line}
 .invite dt,.invite dd{margin:0;padding:13px 6px;border-bottom:1px dashed var(--rule)}
 .invite dt{font-weight:900;color:var(--red);padding-left:14px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .invite dt,:root:not([data-theme="light"]) .invite .hd span{color:#ff8a99}}
@@ -163,6 +164,12 @@ section{padding:76px 0}
 .past h3{font-family:var(--body);font-weight:900;font-size:1.06rem;margin-top:2px}
 .past p{margin:4px 0 0;color:var(--sub);font-size:.94rem}
 
+
+.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:760px;margin:0 auto 30px}
+@media(min-width:700px){.photos{grid-template-columns:repeat(4,1fr)}}
+.photos figure{margin:0;background:#fff;padding:8px 8px 10px;border-radius:6px;box-shadow:0 8px 18px rgba(60,40,10,.14);transform:rotate(var(--r,0deg))}
+.photos img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px}
+.photos figcaption{font-size:.78rem;color:#6b5f55;text-align:center;margin-top:6px;font-weight:700}
 /* 申込 */
 .apply{position:relative;background:radial-gradient(90% 70% at 50% 0%,#d8263f 0%,var(--red) 40%,var(--red-d) 100%);color:#fff;overflow:hidden}
 .apply::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(-45deg,#fff 0 12px,var(--red) 12px 24px)}
@@ -446,7 +453,7 @@ html.intro body{overflow:hidden}
       <svg class="corner c2" aria-hidden="true"><use href="#cornerS"/></svg>
       <dl>
         <dt>日にち</dt><dd data-x="dateLabel"></dd>
-        <dt>時間</dt><dd data-x="time"></dd>
+        <dt>時間</dt><dd data-x="timeAll"></dd>
         <dt>場所</dt><dd data-x="place"></dd>
         <dt>対象</dt><dd data-x="target"></dd>
         <dt>参加費</dt><dd data-x="fee"></dd>
@@ -464,6 +471,12 @@ html.intro body{overflow:hidden}
       <span class="tag">Memories</span>
       <h2>水谷校舎のイベント</h2>
       <p>小学生向けのイベントを、毎月のように開いています。塾に通っていないお友だちも、たくさん参加してくれています。</p>
+    </div>
+    <div class="photos reveal">
+      <figure style="--r:-2deg"><img src="/img/xmas-2025-1.jpg" alt="去年のクリスマスパーティーで、サンタの先生の話を聞く小学生たち（ぼかしています）" loading="lazy"><figcaption>サンタの先生が登場！</figcaption></figure>
+      <figure style="--r:1.5deg"><img src="/img/xmas-2025-3.jpg" alt="去年のクリスマスパーティーで、ゲームに取り組む小学生たち（ぼかしています）" loading="lazy"><figcaption>ゲームに夢中！</figcaption></figure>
+      <figure style="--r:-1deg"><img src="/img/xmas-2025-2.jpg" alt="去年のクリスマスパーティーで、サンタの衣装の先生と小学生（ぼかしています）" loading="lazy" style="object-position:50% 40%"><figcaption>サンタとはいチーズ</figcaption></figure>
+      <figure style="--r:2deg"><img src="/img/xmas-2025-4.jpg" alt="去年のクリスマスパーティーの中学生の部のようす（ぼかしています）" loading="lazy"><figcaption>中学生の部も大にぎわい</figcaption></figure>
     </div>
     <div class="past">
       <article class="reveal"><time>2025.12</time><h3>クリスマスパーティー</h3><p>クリスマスの文化や英語にふれるゲーム、頭を使うミニゲーム、ビンゴ大会で盛り上がりました。</p></article>
@@ -538,20 +551,21 @@ html.intro body{overflow:hidden}
 /* ===== ここを書きかえると、ページ全体に反映されます =====
    空欄（""）の項目は「近日お知らせします」と表示されます。 */
 var XMAS = {
-  date: "",              // 例 "2026-12-19"（カウントダウン用）
-  dateLabel: "",         // 例 "12/19（土）"
-  time: "",              // 例 "15:00〜17:00"
+  date: "2026-12-19",    // 例 "2026-12-19"（カウントダウン用）
+  dateLabel: "12/19（土）", // 例 "12/19（土）"
+  time: "13:00〜15:00",  // 例 "15:00〜17:00"
   place: "エイメイ学院／明成個別 水谷校舎",
   target: "小学1〜6年生",
-  fee: "",               // 例 "無料"
+  fee: "無料",           // 例 "無料"
   bring: "飲み物",
   deadline: "",          // 例 "12/13（日）"
-  extra: ""              // 補足があれば1〜2文
+  extra: "中学生・高校生の部は、同じ日の 17:00〜19:00 です。" // 補足があれば1〜2文
 };
 (function(){
   var TBD="近日お知らせします";
   function v(k){return (XMAS[k]||"").trim()}
   var map={
+    timeAll: v("time") ? "小学生の部 "+v("time")+"\n中学生・高校生の部 17:00〜19:00" : TBD,
     feeFaq: v("fee") ? "参加費は"+v("fee")+"です。" : "参加費は、決まりしだいこのページと公式LINEでお知らせします。",
     finalText: v("deadline") ? "申込締切は "+v("deadline")+" です。お友だちと一緒の参加も大歓迎です。" : "お友だちと一緒の参加も大歓迎です。"
   };
@@ -565,7 +579,7 @@ var XMAS = {
   document.querySelectorAll(".chips li").forEach(function(li){ if(li.querySelector(".tbd")) li.remove() });
 
   // 申込の文が入ったLINEリンク
-  var msg="【クリスマス申込】"+(v("dateLabel")?v("dateLabel")+" ":"")+"クリスマスパーティー\n●お名前：\n●学校と学年：\n●いっしょに参加する人数：\n●緊急の連絡先（電話番号）：\n●アレルギーなど心配なこと：";
+  var msg="【クリスマス申込】"+(v("dateLabel")?v("dateLabel")+" ":"")+"クリスマスパーティー\n●参加する部（小学生／中高生）：\n●お名前：\n●学校と学年：\n●いっしょに参加する人数：\n●緊急の連絡先（電話番号）：\n●アレルギーなど心配なこと：";
   var href="https://line.me/R/oaMessage/%40249algab/?"+encodeURIComponent(msg);
   document.querySelectorAll(".js-apply").forEach(function(a){a.href=href});
 
