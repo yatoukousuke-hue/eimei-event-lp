@@ -28,6 +28,11 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "destination": "/christmas-2026",
+      "permanent": false
+    },
+    {
       "source": "/e/mizutani-kagakukan-2026",
       "destination": "/ensoku-2026",
       "permanent": false
